@@ -4,6 +4,11 @@ project(autoware_utils_geometry)
 find_package(autoware_cmake REQUIRED)
 autoware_package()
 
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+  # Boost.Geometry の false positive 対策
+  add_compile_options(-Wno-maybe-uninitialized -Wno-error=maybe-uninitialized)
+endif()
+
 ament_auto_add_library(${PROJECT_NAME} SHARED
   "src/geometry/alt_geometry.cpp"
   "src/geometry/boost_polygon_utils.cpp"
